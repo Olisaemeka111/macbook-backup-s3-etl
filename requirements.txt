@@ -1,0 +1,5 @@
+boto3>=1.26.0
+cryptography>=3.4.8
+pyyaml>=6.0
+tqdm>=4.64.0
+psutil>=5.9.0

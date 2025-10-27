@@ -1,0 +1,116 @@
+# MacBook Backup Configuration
+# Copy this file to backup_config.yaml and customize for your needs
+
+aws:
+  access_key_id: "YOUR_AWS_ACCESS_KEY_ID"
+  secret_access_key: "YOUR_AWS_SECRET_ACCESS_KEY"
+  region: "us-east-1"  # Change to your preferred region
+
+s3:
+  bucket_name: "macbook-backup-$(date +%Y%m%d)"  # Will be replaced with actual bucket name
+  backup_prefix: "macbook-backups"
+  
+encryption:
+  key_file: "keys/backup_encryption.key"
+  
+compression:
+  type: "gzip"  # Options: gzip, lzma, none
+  
+backup:
+  # Directories to backup (relative to home directory)
+  directories:
+    - "~/Documents"
+    - "~/Desktop"
+    - "~/Downloads"
+    - "~/Pictures"
+    - "~/Movies"
+    - "~/Music"
+    - "~/Library/Application Support"
+    - "~/Library/Preferences"
+    - "~/Library/Keychains"
+    - "~/Library/Mail"
+    - "~/Library/Calendars"
+    - "~/Library/Contacts"
+    - "~/Library/Safari"
+    - "~/Library/Application Support/iCloud"
+  
+  # File types to backup (will search entire home directory)
+  file_types:
+    - "pdf"
+    - "doc"
+    - "docx"
+    - "xls"
+    - "xlsx"
+    - "ppt"
+    - "pptx"
+    - "txt"
+    - "rtf"
+    - "zip"
+    - "rar"
+    - "7z"
+    - "jpg"
+    - "jpeg"
+    - "png"
+    - "gif"
+    - "tiff"
+    - "mp4"
+    - "mov"
+    - "avi"
+    - "mp3"
+    - "wav"
+    - "aac"
+    - "flac"
+  
+  # Maximum number of concurrent uploads
+  max_workers: 10
+  
+  # Exclude patterns (files/folders to skip)
+  exclude_patterns:
+    - "*.tmp"
+    - "*.log"
+    - "*.cache"
+    - "*.DS_Store"
+    - "node_modules"
+    - ".git"
+    - ".svn"
+    - "Library/Caches"
+    - "Library/Logs"
+    - "Library/Developer"
+    - "Library/Application Support/Google/Chrome/Default/Cache"
+    - "Library/Application Support/Firefox/Profiles/*/cache2"
+  
+  # Maximum file size to backup (in MB)
+  max_file_size: 1000
+  
+  # Backup retention policy
+  retention:
+    full_backups: 7  # Keep 7 full backups
+    incremental_backups: 30  # Keep 30 incremental backups
+    cleanup_after_days: 90  # Clean up backups older than 90 days
+
+notifications:
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@gmail.com"
+    password: "your-app-password"
+    to_email: "your-email@gmail.com"
+  
+  sns:
+    enabled: false
+    topic_arn: "arn:aws:sns:us-east-1:123456789012:macbook-backup-notifications"
+
+monitoring:
+  cloudwatch:
+    enabled: true
+    log_group: "/aws/macbook-backup"
+    metrics_namespace: "MacBookBackup"
+  
+  # Backup status checks
+  health_checks:
+    enabled: true
+    check_interval_hours: 24
+    max_backup_age_hours: 48
+
+
